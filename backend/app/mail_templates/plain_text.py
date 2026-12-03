@@ -21,6 +21,7 @@ BLOCK_TAGS = frozenset(
     }
 )
 SKIPPED_TAGS = frozenset({"head", "script", "style", "title"})
+RULE = "\n" + "-" * 40 + "\n"
 
 
 class _PlainTextExtractor(HTMLParser):
@@ -51,6 +52,8 @@ class _PlainTextExtractor(HTMLParser):
             self._cells_in_row += 1
         elif tag == "li":
             self._append("\n" + self._list_marker())
+        elif tag == "hr":
+            self._append(RULE)
         elif tag in BLOCK_TAGS:
             if tag in ("ul", "ol"):
                 self._lists.append(0 if tag == "ol" else None)
@@ -65,7 +68,9 @@ class _PlainTextExtractor(HTMLParser):
         return f"{self._lists[-1]}. "
 
     def handle_startendtag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
-        if tag in BLOCK_TAGS:
+        if tag == "hr":
+            self._append(RULE)
+        elif tag in BLOCK_TAGS:
             self._append("\n")
 
     def handle_endtag(self, tag: str) -> None:
@@ -73,7 +78,7 @@ class _PlainTextExtractor(HTMLParser):
             self._skipped = max(self._skipped - 1, 0)
         elif tag == "a" and self._link_urls:
             self._append(_link(self._link_texts.pop(), self._link_urls.pop()))
-        elif tag in BLOCK_TAGS and tag != "li":
+        elif tag in BLOCK_TAGS and tag not in ("li", "hr"):
             if tag in ("ul", "ol") and self._lists:
                 self._lists.pop()
             self._append("\n")

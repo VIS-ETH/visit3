@@ -11,16 +11,13 @@ from app.mail_templates.context import MailContext
 from app.mail_templates.plain_text import html_to_plain_text
 from app.mail_templates.texts import MailTemplateTexts
 
-WORDMARK = "VIS"
 BODY_STYLE = "margin:0;padding:0;background-color:#f4f5f7;"
 CONTAINER_STYLE = (
     "max-width:600px;margin:0 auto;padding:24px 16px;background-color:#ffffff;"
     "font-family:Helvetica,Arial,sans-serif;font-size:16px;line-height:1.5;"
     "color:#1a1b1e;"
 )
-WORDMARK_STYLE = (
-    "margin:0 0 24px 0;font-size:20px;font-weight:700;letter-spacing:0.08em;"
-)
+SECTION_STYLE = "white-space:pre-line;"
 DIVIDER_STYLE = "border:0;border-top:1px solid #d0d1d4;margin:24px 0;"
 
 MAX_TEMPLATE_CHARACTERS = 50_000
@@ -104,7 +101,8 @@ def render_fragment(
 def compose_sections(sections: Sequence[tuple[str, str]]) -> str:
     divider = f'<hr style="{DIVIDER_STYLE}" />'
     content = divider.join(
-        f'<div lang="{language}">{body}</div>' for language, body in sections
+        f'<div lang="{language}" style="{SECTION_STYLE}">{body}</div>'
+        for language, body in sections
     )
     return (
         "<!DOCTYPE html>"
@@ -114,7 +112,6 @@ def compose_sections(sections: Sequence[tuple[str, str]]) -> str:
         "</head>"
         f'<body style="{BODY_STYLE}">'
         f'<div style="{CONTAINER_STYLE}">'
-        f'<p style="{WORDMARK_STYLE}">{WORDMARK}</p>'
         f"{content}"
         "</div></body></html>"
     )

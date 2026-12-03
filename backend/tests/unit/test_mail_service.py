@@ -23,6 +23,9 @@ def test_construct_mail_builds_plain_text_message():
     assert message.plain_text == "Hello"
     assert message.to[0].mail_address.address == "to@example.com"
     assert getattr(message, "from").mail_address.address == "from@example.com"
+    assert [r.mail_address.address for r in message.reply_to] == [
+        str(get_settings().MAIL_REPLY_TO)
+    ]
 
 
 def test_construct_mail_returns_none_without_body_or_recipient():

@@ -38,12 +38,13 @@ def test_german_part_comes_before_the_english_part():
     assert rendered.text.index("Hallo Ada") < rendered.text.index("Hello Ada")
 
 
-def test_document_wraps_both_parts_with_a_divider_and_the_wordmark():
+def test_document_wraps_both_parts_with_a_divider_and_no_wordmark():
     rendered = render_mail(texts(), CONTEXT, "test")
 
     assert rendered.html.startswith("<!DOCTYPE html>")
     assert "<hr" in rendered.html
-    assert ">VIS<" in rendered.html
+    assert ">VIS<" not in rendered.html
+    assert "-" * 40 in rendered.text
     assert 'lang="de"' in rendered.html and 'lang="en"' in rendered.html
 
 

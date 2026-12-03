@@ -72,7 +72,15 @@ class MailService:
             ]
         )
 
-        sender_address = email_from or str(get_settings().NOTIFICATION_SENDER_EMAIL)
+        settings = get_settings()
+        mail.reply_to.append(
+            mail_pb.MailAddress(
+                mail_address=mail_pb.MailAddress.Address(
+                    address=str(settings.MAIL_REPLY_TO)
+                )
+            )
+        )
+        sender_address = email_from or str(settings.NOTIFICATION_SENDER_EMAIL)
         sender = getattr(mail, SENDER_FIELD_NAME_IS_A_PYTHON_KEYWORD)
         sender.CopyFrom(
             mail_pb.MailAddress(

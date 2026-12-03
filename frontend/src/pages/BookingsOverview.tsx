@@ -177,9 +177,6 @@ const ServiceTotalsTable = ({
             </Table.Tfoot>
           </Table>
         </Table.ScrollContainer>
-        <Text size="xs" c="dimmed">
-          {t("kp.bookings_overview.services_note")}
-        </Text>
       </Stack>
     </Paper>
   );
@@ -333,13 +330,6 @@ const BookingsOverview = () => {
                   </Table.Tfoot>
                 </Table>
               </Table.ScrollContainer>
-              <Text size="xs" c="dimmed">
-                {t("kp.bookings_overview.excluded", {
-                  cancelled: summary.cancelled_count,
-                  rejected: summary.rejected_count,
-                  expired: summary.expired_count,
-                })}
-              </Text>
             </Stack>
           </Paper>
 
