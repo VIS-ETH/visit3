@@ -282,8 +282,8 @@
     "bookings_overview": {
       "title": "Bookings overview",
       "event": "Kontaktparty",
-      "total": "Total incl. services and VAT",
-      "total_detail": "{{base}} booths + {{services}} services · {{vat}} VAT ({{rate}}%)",
+      "total": "Total incl. services, excl. VAT",
+      "total_detail": "{{base}} booths + {{services}} services, plus {{vat}} VAT ({{rate}}%) makes {{gross}}",
       "all": "All bookings",
       "bookings": "Bookings",
       "free": "Free",

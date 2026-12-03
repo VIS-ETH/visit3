@@ -136,11 +136,11 @@ beforeEach(() => {
 });
 
 describe("the bookings overview", () => {
-  it("shows the gross total of the latest event with its breakdown", async () => {
+  it("shows the net total of the latest event with its breakdown", async () => {
     renderWithProviders(<BookingsOverview />);
 
     expect(
-      await screen.findByText("CHF 4864.50", undefined, SLOW_WAIT),
+      await screen.findByText("CHF 4500.00", undefined, SLOW_WAIT),
     ).toBeInTheDocument();
     expect(summaryRequests).toEqual([latestEvent.id]);
     expect(
@@ -164,21 +164,21 @@ describe("the bookings overview", () => {
       enKp.kp.bookings_overview.total_detail,
     );
     renderWithProviders(<BookingsOverview />);
-    await screen.findByText("CHF 4864.50", undefined, SLOW_WAIT);
+    await screen.findByText("CHF 4500.00", undefined, SLOW_WAIT);
 
     expect(
-      screen.getByText("Total incl. services and VAT"),
+      screen.getByText("Total incl. services, excl. VAT"),
     ).toBeInTheDocument();
     expect(
       screen.getByText(
-        "CHF 4000.00 booths + CHF 500.00 services · CHF 364.50 VAT (8.1%)",
+        "CHF 4000.00 booths + CHF 500.00 services, plus CHF 364.50 VAT (8.1%) makes CHF 4864.50",
       ),
     ).toBeInTheDocument();
   });
 
   it("loads the summary of another event when it is picked", async () => {
     const { user } = renderWithProviders(<BookingsOverview />);
-    await screen.findByText("CHF 4864.50", undefined, SLOW_WAIT);
+    await screen.findByText("CHF 4500.00", undefined, SLOW_WAIT);
 
     await user.click(
       screen.getByRole("combobox", { name: "kp.bookings_overview.event" }),
@@ -186,7 +186,7 @@ describe("the bookings overview", () => {
     await user.click(await screen.findByRole("option", { name: "KP 2025" }));
 
     expect(
-      await screen.findByText("CHF 9729.00", undefined, SLOW_WAIT),
+      await screen.findByText("CHF 9000.00", undefined, SLOW_WAIT),
     ).toBeInTheDocument();
     await waitFor(() =>
       expect(summaryRequests).toEqual([latestEvent.id, olderEvent.id]),
@@ -201,7 +201,7 @@ describe("the bookings overview", () => {
       "{{price}} per booth",
     );
     renderWithProviders(<BookingsOverview />);
-    await screen.findByText("CHF 4864.50", undefined, SLOW_WAIT);
+    await screen.findByText("CHF 4500.00", undefined, SLOW_WAIT);
 
     const mainHall = screen.getByRole("row", { name: /Main hall/ });
     expect(
@@ -221,7 +221,7 @@ describe("the bookings overview", () => {
 
   it("lists pending offers in their own row outside the total", async () => {
     renderWithProviders(<BookingsOverview />);
-    await screen.findByText("CHF 4864.50", undefined, SLOW_WAIT);
+    await screen.findByText("CHF 4500.00", undefined, SLOW_WAIT);
 
     const offeredRow = screen.getByRole("row", {
       name: /kp.booking.status.offered.label/,
@@ -249,7 +249,7 @@ describe("the bookings overview", () => {
       "+{{count}} included",
     );
     renderWithProviders(<BookingsOverview />);
-    await screen.findByText("CHF 4864.50", undefined, SLOW_WAIT);
+    await screen.findByText("CHF 4500.00", undefined, SLOW_WAIT);
 
     expect(
       screen.getByText("kp.manage.services_group_services"),

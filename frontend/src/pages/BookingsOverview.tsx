@@ -238,13 +238,14 @@ const BookingsOverview = () => {
               <Text size="sm" c="dimmed">
                 {t("kp.bookings_overview.total")}
               </Text>
-              <Title order={1}>{formatMoney(summary.total.price.gross)}</Title>
+              <Title order={1}>{formatMoney(summary.total.price.net)}</Title>
               <Text size="sm" c="dimmed">
                 {t("kp.bookings_overview.total_detail", {
                   base: formatMoney(summary.total.base),
                   services: formatMoney(summary.total.services),
                   vat: formatMoney(summary.total.price.vat),
                   rate: summary.vat_rate_percent,
+                  gross: formatMoney(summary.total.price.gross),
                 })}
               </Text>
             </Stack>

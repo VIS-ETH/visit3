@@ -282,8 +282,8 @@
     "bookings_overview": {
       "title": "Buchungsübersicht",
       "event": "Kontaktparty",
-      "total": "Total inkl. Services und MwSt.",
-      "total_detail": "{{base}} Stände + {{services}} Services · {{vat}} MwSt. ({{rate}}%)",
+      "total": "Total inkl. Services, exkl. MwSt.",
+      "total_detail": "{{base}} Stände + {{services}} Services, plus {{vat}} MwSt. ({{rate}}%) ergibt {{gross}}",
       "all": "Alle Buchungen",
       "bookings": "Buchungen",
       "free": "Frei",
